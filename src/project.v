@@ -16,8 +16,20 @@ module tt_um_example (
     input  wire       rst_n     // reset_n - low to reset
 );
 
+    wire P, Q, R; //Variables used for the logic design (inputs)
+    wire notP, and1;
+
+    assign P = ui_in[0];
+    assign Q = ui_in[1];
+    assign R = ui_in[0];
+
+    not u0 (notP, P);
+    and u1 (and1, Q, R);
+    or u2 (uo_out[0], notP, and1);
+    assign uo_out [7:1] = 0;
+    
   // All output pins must be assigned. If not used, assign to 0.
-  assign uo_out  = ui_in + uio_in;  // Example: ou_out is the sum of ui_in and uio_in
+  //assign uo_out  = ui_in + uio_in;  // Example: ou_out is the sum of ui_in and uio_in
   assign uio_out = 0;
   assign uio_oe  = 0;
 
