@@ -21,7 +21,7 @@ module tt_um_example (
 
     assign P = ui_in[0];
     assign Q = ui_in[1];
-    assign R = ui_in[0];
+    assign R = ui_in[2];
 
     not u0 (notP, P);
     and u1 (and1, Q, R);
