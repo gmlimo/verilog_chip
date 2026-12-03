@@ -28,7 +28,7 @@ module tb ();
 `endif
 
   // Replace tt_um_example with your module name:
-  upbc_example user_project (
+  tt_um_upbc user_project (
 
       // Include power ports for the Gate Level test:
 `ifdef GL_TEST
